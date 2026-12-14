@@ -1,0 +1,53 @@
+{
+  "variant": 62,
+  "student": "Плужников Артем Александрович",
+  "group": "БПМ-23-ПО-1",
+  "dht_algorithm": "CAN",
+  "baseline_algorithm": "Ping-Pong",
+  "num_nodes": 1200,
+  "failure_rate": 0.07,
+  "num_lookups": 15400,
+  "simulation_duration_sec": 600,
+  "time_bucket_sec": 20,
+  "random_seed": 42,
+  "network_model": {
+    "geo_space_size": 100.0,
+    "base_one_way_ms": 10.0,
+    "distance_factor_ms": 0.45,
+    "jitter_ms": 4.0,
+    "hop_timeout_ms": 200.0,
+    "lookup_timeout_ms": 2500.0
+  },
+  "can": {
+    "dimensions": 4,
+    "heartbeat_interval_sec": 10.0,
+    "detect_delay_min_sec": 12.0,
+    "detect_delay_max_sec": 26.0,
+    "takeover_delay_min_sec": 6.0,
+    "takeover_delay_max_sec": 16.0,
+    "max_hops": 40
+  },
+  "ping_pong": {
+    "target_degree": 6,
+    "query_ttl": 5,
+    "ping_interval_sec": 15.0,
+    "ping_ttl": 2,
+    "detect_delay_min_sec": 15.0,
+    "detect_delay_max_sec": 35.0,
+    "repair_delay_min_sec": 10.0,
+    "repair_delay_max_sec": 25.0,
+    "replication_factor": 1
+  },
+  "experiments": {
+    "exp1_stable": {
+      "description": "Стабильная сеть без отказов (все 1200 узлов активны)"
+    },
+    "exp2_churn": {
+      "description": "Динамическая сеть с непрерывными отказами и подключениями (churn 7%, среднее время жизни узла ~7.5 мин)"
+    },
+    "exp3_mass_failure": {
+      "description": "Массовый одновременный отказ 7% узлов (84 узла) в середине моделирования (t = 300 с)",
+      "mass_failure_time_sec": 300.0
+    }
+  }
+}
